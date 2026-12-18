@@ -1,0 +1,16 @@
+version: 2.1
+jobs:
+  compile-check:
+    macos:
+      xcode: 27.3.0
+    steps:
+      - checkout
+      - run:
+          name: Compile check with empty example bank (no real question bank in this repo)
+          command: |
+            cp data/questions.example.json data/questions.json
+            bash build.sh
+workflows:
+  build:
+    jobs:
+      - compile-check

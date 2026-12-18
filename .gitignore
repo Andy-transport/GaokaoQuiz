@@ -1,0 +1,22 @@
+# 题库与原卷图不公开（见 README「开源范围」）
+data/questions.json
+data/questions.json.gz.b64
+data/batch*.json
+data/archive-*/
+data/figures/
+data/knowledge-detail.json
+app/questions.json
+reports/
+
+# 构建产物
+build/
+artifacts/
+*.ipa
+
+# 密钥与本地文件（Key 只存设备 Keychain，绝不入库）
+*.env
+.env*
+*secret*
+*credentials*
+.DS_Store
+__pycache__/
