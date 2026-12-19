@@ -2,7 +2,8 @@
 
 原生 SwiftUI iOS App（iOS 16+，iPhone + iPad）：语文、数学、英语、物理、化学、地理六科刷题，
 按知识点 / 年份 / 试卷筛选，整卷作答，自己组卷，试题打印与转 PDF，
-公式原生排版（TeX 子集）+ PencilKit 手写草稿板 + 公式与基础练习 + 知识点讲解。
+公式原生排版（TeX 子集）+ PencilKit 手写草稿板 + 公式与基础练习 + 知识点讲解 +
+英语3500词（翻卡背词、系统发音、复习队列、单词小测、每日计划）。
 人工智能功能（讲解 / 批改 / 手写识别批改 / 按知识点出题 / 整卷报告）支持八家服务商
 （Gemini、DeepSeek、Kimi、豆包、元宝、千问、ChatGPT、Claude），
 Key 由用户在 App 内自填并存入 Keychain，不进代码与仓库；无 Key 时离线刷题照常。
@@ -17,6 +18,7 @@ Key 由用户在 App 内自填并存入 Keychain，不进代码与仓库；无 K
 - 题库数据本体（`data/questions.json` 及其压缩/分科文件、审计原始数据）
 - 原卷图片（`data/figures/`）
 - 知识点详情数据文件（`data/knowledge-detail.json`）
+- 英语3500词词表数据（`data/words3500.json` 及其压缩文件；词表据开源词典 ECDICT（MIT）整理，完整词表不在本仓库分发）
 - 任何 API Key / 密钥（Key 只存在用户设备 Keychain）
 
 完整版 App 使用的题库与原卷图不在本仓库分发。
@@ -26,6 +28,9 @@ Key 由用户在 App 内自填并存入 Keychain，不进代码与仓库；无 K
 按 `data/SCHEMA.md` 的格式准备自己的题库，放到 `data/questions.json`
 （结构：`{"questions": [...], "knowledge": [...], "papers": [...]}`），
 带图题把图片放 `data/figures/` 并在题目 `figure` 字段填文件名。
+英语3500词词表自备：按 `data/words3500.example.json` 格式准备 `data/words3500.json`
+（结构：`{"source": "来源说明", "words": [{"word": "abandon", "phonetic": "əˈbændən", "pos": "v.", "meaning": "抛弃；放弃", "letter": "A", "unit": 1}]}`，
+字母序、每 50 词一个 unit）；无词表时构建写入空词表并在 App 内明示，不冒充完整。
 只想验证代码能编译，可直接用空示例：
 
 ```bash

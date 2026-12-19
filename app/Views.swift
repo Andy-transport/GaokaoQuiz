@@ -122,6 +122,21 @@ struct HomeView: View {
                     }
                     .buttonStyle(.plain)
                 }
+                NavigationLink { Words3500HomeView() } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "text.book.closed").font(.title3)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("英语3500词").font(.headline)
+                            Text("共 \(WordsStore.shared.words.count) 词（经典3500与课标词表并集）· 翻卡 · 发音 · 小测").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .glassSurface(cornerRadius: 14, interactive: true)
+                }
+                .buttonStyle(.plain)
                 NavigationLink { SearchView() } label: {
                     Label("搜索题目", systemImage: "magnifyingglass")
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -610,7 +625,7 @@ struct SettingsView: View {
             Section("关于") {
                 LabeledContent("名称", value: "高考刷题")
                 LabeledContent("版本", value: "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""))")
-                Text("题库：2024–2026 年全国各卷高考真题（分批收录中，覆盖情况见学习统计，未收全）与原创模拟题，真题与模拟题分开标注；人工智能生成题单独标注为「人工智能生成模拟题」。每道真题标注年份、试卷与题号，答案核对来源见题目页。公式手册为自编整理。人工智能功能由你所选服务商的接口提供（需自填 Key）。本 App 为个人学习工具，与教育考试机构及各服务商无隶属关系。")
+                Text("题库：2024–2026 年全国各卷高考真题（分批收录中，覆盖情况见学习统计，未收全）与原创模拟题，真题与模拟题分开标注；人工智能生成题单独标注为「人工智能生成模拟题」。每道真题标注年份、试卷与题号，答案核对来源见题目页。公式手册为自编整理。英语3500词词表为经典高考3500口径与普通高中英语课程标准词汇表的并集校订，实际条数见3500词页；音标与简明释义据开源词典 ECDICT（MIT License，Copyright (c) 2025 Linwei）缩写整理，许可全文：Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including the copyright notice and this permission notice in all copies or substantial portions. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND。人工智能功能由你所选服务商的接口提供（需自填 Key）。本 App 为个人学习工具，与教育考试机构及各服务商无隶属关系。")
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }

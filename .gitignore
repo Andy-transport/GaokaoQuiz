@@ -20,3 +20,6 @@ artifacts/
 *credentials*
 .DS_Store
 __pycache__/
+
+data/words3500.json
+data/words3500.json.gz.b64
